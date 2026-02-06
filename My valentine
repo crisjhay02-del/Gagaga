@@ -1,0 +1,179 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine?</title><style>
+*{
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  overflow:hidden;
+}
+
+.container{
+  background:white;
+  padding:45px;
+  border-radius:25px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,0.25);
+  width:90%;
+  max-width:380px;
+  z-index:5;
+  animation:popIn 0.8s ease;
+}
+
+@keyframes popIn{
+  from{transform:scale(0.6);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+h1{
+  color:#ff3b6b;
+  margin-bottom:25px;
+}
+
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+}
+
+button{
+  padding:16px 35px;
+  font-size:18px;
+  border:none;
+  border-radius:14px;
+  cursor:pointer;
+  transition:transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#yesBtn{
+  background:#4CAF50;
+  color:white;
+  box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+#noBtn{
+  background:#f44336;
+  color:white;
+}
+
+button:hover{
+  transform:scale(1.08);
+}
+
+#message{
+  display:none;
+  font-size:26px;
+  margin-top:20px;
+  color:#ff3b6b;
+}
+
+#catGif{
+  display:none;
+  width:220px;
+  margin-top:15px;
+  border-radius:15px;
+}
+
+/* Floating hearts */
+.heart{
+  position:absolute;
+  bottom:-20px;
+  font-size:20px;
+  animation:floatUp 5s linear infinite;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(0);opacity:1}
+  to{transform:translateY(-110vh);opacity:0}
+}
+
+/* Confetti */
+.confetti{
+  position:absolute;
+  width:8px;
+  height:8px;
+  animation:fall 4s linear infinite;
+}
+
+@keyframes fall{
+  from{transform:translateY(-10vh) rotate(0deg)}
+  to{transform:translateY(110vh) rotate(360deg)}
+}
+</style></head>
+<body><div class="container" id="box">
+  <h1 id="question">Will you be my Valentine? ❤️</h1>  <div class="buttons" id="btns">
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>  <div id="message">YAYYY!! WHAT A GOOD GIRLL 💖🥰</div>
+  <img id="catGif" src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif">
+</div><script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const message = document.getElementById("message");
+const catGif = document.getElementById("catGif");
+const btns = document.getElementById("btns");
+const question = document.getElementById("question");
+
+let noScale = 1;
+let yesScale = 1;
+
+// YES CLICK
+yesBtn.addEventListener("click", () => {
+  btns.style.display = "none";
+  question.style.display = "none";
+  message.style.display = "block";
+  catGif.style.display = "block";
+  startHearts();
+  startConfetti();
+});
+
+// NO CLICK
+noBtn.addEventListener("click", () => {
+  noScale -= 0.15;
+  yesScale += 0.12;
+
+  if(noScale <= 0){
+    noBtn.style.display = "none";
+  }else{
+    noBtn.style.transform = `scale(${noScale})`;
+  }
+
+  yesBtn.style.transform = `scale(${yesScale})`;
+});
+
+// Hearts
+function startHearts(){
+  setInterval(()=>{
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = Math.random()*25 + 15 + "px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),5000);
+  },250);
+}
+
+// Confetti
+function startConfetti(){
+  setInterval(()=>{
+    const conf = document.createElement("div");
+    conf.className = "confetti";
+    conf.style.left = Math.random()*100 + "vw";
+    conf.style.background = `hsl(${Math.random()*360},100%,60%)`;
+    document.body.appendChild(conf);
+    setTimeout(()=>conf.remove(),4000);
+  },100);
+}
+</script></body>
+</html>
